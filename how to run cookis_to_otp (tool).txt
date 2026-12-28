@@ -1,0 +1,8 @@
+# single
+python cookis_to_otp.py --cookie ".eJwty0sKgCAUQNG9vLFElvjbTDzyJYI_1EbR3nPQ5A4O3Adi8Z4cWLgwdgIGZdSj09loTNw5F7-NkKgPTBUsV0ZIObstcjW70prB3allTDQndClkeD9F2xxp.avhdoA.n8q09GiWpR0jJCbAxbo9g39WtqU" --totp
+
+# file
+python cookis_to_otp.py --file cookies.txt --out session --totp
+
+# save
+python cookis_to_otp.py --cookie "..." --out sess.json
