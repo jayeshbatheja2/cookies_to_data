@@ -1,76 +1,104 @@
-# 🍪 Cookies to OTP
+# 🍪 Cookies to Data
 
-**Session Cookie Decoder & TOTP Analyzer**
+**Session Cookie Decoder & Security Analyzer**
 
-Cookies to OTP is a Python-based security research tool designed to analyze supported session cookie formats, decode their payloads, identify sensitive fields, and optionally generate TOTP codes.
+Cookies to Data is a Python-based security research tool designed to decode and analyze supported web session cookie formats. It extracts structured session data, identifies potentially sensitive fields, and optionally generates TOTP codes when valid secrets are present.
 
-### Features
+## Features
 
 - Flask session cookie decoding
 - Django signed cookie payload decoding
 - Generic Base64 JSON decoding
 - Zlib decompression support
+- Automatic cookie format detection
 - Detection of secret-like fields
-- Optional TOTP code generation
+- Optional TOTP generation
 - Single cookie, file, and stdin input
-- Export decoded session data to JSON
+- JSON output export
+- Colorized terminal output
 
-### Supported Formats
+## Supported Formats
 
 | Format | Support |
 |---|---|
 | Flask | Yes |
 | Django | Yes |
 | Generic Base64 JSON | Yes |
-| Zlib compressed JSON | Yes |
+| Zlib-compressed JSON | Yes |
 
-### Requirements
+## Requirements
+
+- Python 3.10+
+- pyotp (optional, for TOTP generation)
+- colorama (optional, for colored output)
+
+### Installation
 
 ```bash
 pip install pyotp colorama
 ```
 
-### Usage
+## Usage
 
-**1. Analyze a single cookie**
-
-```bash
-python cookis_to_otp.py --cookie "COOKIE_VALUE"
-```
-
-**2. Analyze cookies from a file**
+### 1. Analyze a single cookie
 
 ```bash
-python cookis_to_otp.py --file cookies.txt
+python cookies_to_data.py --cookie "COOKIE_VALUE"
 ```
 
-**3. Read cookies from stdin**
+### 2. Analyze cookies from a file
 
 ```bash
-python cookis_to_otp.py --stdin
+python cookies_to_data.py --file cookies.txt
 ```
 
-**4. Generate TOTP and export JSON**
+### 3. Read cookies from stdin
 
 ```bash
-python cookis_to_otp.py --cookie "COOKIE_VALUE" --out session --totp
+python cookies_to_data.py --stdin
 ```
 
-### Output
+### 4. Export decoded data to JSON
+
+```bash
+python cookies_to_data.py --cookie "COOKIE_VALUE" --out session
+```
+
+### 5. Generate TOTP codes
+
+```bash
+python cookies_to_data.py --cookie "COOKIE_VALUE" --totp
+```
+
+## Output
 
 The tool can display:
+
 - Detected cookie format
 - Decoded session payload
-- Secret-like fields
+- Potentially sensitive fields
 - Generated TOTP codes (when supported)
-- JSON export
+- JSON export of decoded session data
 
-### Security Notice
+## Use Cases
 
-Use this tool only on session cookies that you own or are explicitly authorized to analyze. Session cookies may contain authentication credentials and sensitive information. Never publish real cookies, secrets, or decoded session data.
+- Web application security testing
+- Session cookie analysis
+- CTF challenges
+- Security research
+- Authorized penetration testing
+- Understanding cookie-based session structures
 
-### Disclaimer
+## Security Notice
 
-This project is intended for educational purposes, authorized penetration testing, CTF challenges, and security research.
+Only analyze cookies that belong to you or that you are explicitly authorized to test.
+
+Session cookies may contain authentication credentials, API tokens, and other sensitive information. Never share real cookies, decoded secrets, or session exports publicly.
+
+## Disclaimer
+
+This tool is intended for educational purposes, authorized security assessments, CTF challenges, and cybersecurity research.
 
 **Author:** Jayesh Batheja
+
+**Category:** Cybersecurity | Web Security | Session Analysis
